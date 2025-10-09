@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, MapPin, Users, Calendar } from "lucide-react"; // make sure you install: npm install lucide-react
+import { Search, MapPin, Users, Calendar } from "lucide-react";
 
 export default function SearchForm() {
   const [formData, setFormData] = useState({
@@ -21,7 +21,7 @@ export default function SearchForm() {
         Search for available flights now!!!
       </h1>
 
-      <div className="p-6 mb-6 shadow-xl border border-gray-200 rounded-xl">
+      <div className="p-6 mb-6 shadow-xl border border-gray-200 rounded-xl max-w-6xl mx-auto">
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-6 gap-4">
       <div className="md:col-span-1">
           <label htmlFor="origin">From</label>
