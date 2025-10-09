@@ -8,7 +8,6 @@ export default function App() {
         <BrowserRouter>
             <div>
                 <Navbar />
-                <DashboardHeader />
                 <main>
                     <AppRoutes />
                 </main>
