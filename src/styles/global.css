@@ -1,1 +1,5 @@
 @import "tailwindcss";
+body {
+    cursor: url('/cursor.jpg') 4 4, auto;
+  }
+  
