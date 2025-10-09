@@ -1,11 +1,15 @@
 import DashobardHeader from "../components/DashboardHeader";
+import SearchForm from "../components/SearchForm";
 
 export default function HomePage(){
 
     return(
-        <>
+        <div>
         <DashobardHeader />
-        <h1>Welcome Back</h1>
-        </>
+        <SearchForm />
+        <div className="h-100">
+
+        </div>
+        </div>
     )
 }
