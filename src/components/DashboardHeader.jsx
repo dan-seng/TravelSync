@@ -1,6 +1,12 @@
+import bgImg from "../assets/travel.jpg";
+
+
 export default function DashobardHeader() {
     return (
-        <div className="relative bg-[url('./travel.jpg')] bg-cover bg-center w-full min-h-[300px] md:min-h-[500px]">
+        <div className="relative bg-cover bg-center w-full min-h-[300px] md:min-h-[500px]"
+        style={{ backgroundImage: `url(${bgImg})` }}
+        >
+
            <div className="absolute inset-0 backdrop-blur-none bg-white/70 flex flex-col items-center justify-center px-4 py-8">
                 <h1 className="text-4xl md:text-6xl lg:text-8xl font-bold text-center text-black mb-4 md:mb-6 lg:mb-8">
                     TravelSync
