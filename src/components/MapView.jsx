@@ -51,7 +51,7 @@ export default function MapView() {
 
   return (
     <LoadScript
-      googleMapsApiKey="AIzaSyC6JuwptgzyaGSIFex6E5RVbAR2AM1NQJM"
+      googleMapsApiKey="API_KEY"
       libraries={["places"]}
     >
       <div className="flex flex-col items-center w-full">
