@@ -1,10 +1,6 @@
 import React, { useState, useRef, useCallback } from "react";
-import {
-  GoogleMap,
-  LoadScript,
-  Marker,
-  Autocomplete,
-} from "@react-google-maps/api";
+import { GoogleMap, LoadScript, Marker, Autocomplete } from "@react-google-maps/api";
+import { FiSearch } from "react-icons/fi";
 
 const containerStyle = {
   width: "100%",
@@ -55,23 +51,28 @@ export default function MapView() {
       libraries={["places"]}
     >
       <div className="flex flex-col items-center w-full">
-        <div className="flex gap-2 mb-4 w-full max-w-md">
-          <Autocomplete
-            onLoad={onLoad}
-            onPlaceChanged={onPlaceChanged}
-            options={{
-              fields: ['geometry', 'name', 'formatted_address'],
-              strictBounds: false,
-              types: ['establishment', 'geocode']
-            }}
-          >
-            <input
-              type="text"
-              placeholder="Search for a place in Ethiopia..."
-              className="border border-gray-400 rounded-md px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              aria-label="Search for a location"
-            />
-          </Autocomplete>
+        <div className="relative mb-6 w-full max-w-md">
+          <div className="relative">
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <FiSearch className="h-5 w-5 text-gray-400" />
+            </div>
+            <Autocomplete
+              onLoad={onLoad}
+              onPlaceChanged={onPlaceChanged}
+              options={{
+                fields: ['geometry', 'name', 'formatted_address'],
+                strictBounds: false,
+                types: ['establishment', 'geocode']
+              }}
+            >
+              <input
+                type="text"
+                placeholder="Search for a place in Ethiopia..."
+                className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                aria-label="Search for a location"
+              />
+            </Autocomplete>
+          </div>
         </div>
 
         <GoogleMap
@@ -86,6 +87,9 @@ export default function MapView() {
             />
           )}
         </GoogleMap>
+        <div className="mt-4 text-center text-sm text-gray-500 bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+          <p>⚠️ Note: Due to payment restrictions, some map features may be limited or unavailable.</p>
+        </div>
       </div>
     </LoadScript>
   );
