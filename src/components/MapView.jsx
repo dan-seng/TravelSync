@@ -48,10 +48,10 @@ export default function MapView() {
     autocomplete.setFields(['geometry', 'name', 'formatted_address']);
     autocomplete.setComponentRestrictions({ country: 'et' }); // Restrict to Ethiopia
   }, []);
-
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
   return (
     <LoadScript
-      googleMapsApiKey="API_KEY"
+      googleMapsApiKey={apiKey}
       libraries={["places"]}
     >
       <div className="flex flex-col items-center w-full">
